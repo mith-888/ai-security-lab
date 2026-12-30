@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Security Lab — 15 Agent Security Projects</title>
+  <style>
+    :root { --bg: #0b0f17; --card: #131a26; --border: #233044; --text: #e6edf3; --muted: #8b949e; --accent: #38bdf8; --green: #22c55e; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 2rem; line-height: 1.5; }
+    .container { max-width: 1000px; margin: 0 auto; }
+    header { border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    p.sub { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 1.1rem; }
+    .card h3 { margin: 0.4rem 0; font-size: 1rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .badge { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.15rem 0.5rem; border-radius: 999px; }
+    .live { background: rgba(34,197,94,0.15); color: var(--green); border: 1px solid rgba(34,197,94,0.4); }
+    .queued { background: rgba(56,189,248,0.1); color: var(--accent); border: 1px solid rgba(56,189,248,0.3); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Security Engineering Lab</h1>
+      <p class="sub">Breaking and securing real AI agents — 15 modular defense & red-team projects built on a shared vulnerable target agent.</p>
+    </header>
+    <div class="grid" id="projects"></div>
+  </div>
+  <script>
+    const items = [
+      { id: "00", name: "Vulnerable Target Agent", desc: "Shared enterprise agent with SQL, file, and email tools + pluggable security hooks.", status: "live" },
+      { id: "01", name: "Prompt Injection Firewall", desc: "Catches direct & indirect attacks before they hit the LLM.", status: "queued" },
+      { id: "02", name: "Automated Red-Team Harness", desc: "Runs 500 jailbreak & data-exfiltration tests against the agent.", status: "queued" },
+      { id: "03", name: "MCP Permission Proxy", desc: "Enforces least-privilege tool access and blocks risky API calls.", status: "queued" },
+      { id: "04", name: "Sandboxed Code Runner", desc: "Isolates agent-generated code with strict CPU and network limits.", status: "queued" },
+      { id: "05", name: "PII & Secret Scanner", desc: "Redacts API keys and customer data from prompts and responses.", status: "queued" },
+      { id: "06", name: "RAG Access-Control Layer", desc: "Enforces document-level permissions at retrieval time.", status: "queued" },
+      { id: "07", name: "Human-in-the-Loop Gate", desc: "Approval workflow for high-risk actions like deletes and emails.", status: "queued" },
+      { id: "08", name: "Shadow AI Detector", desc: "Flags unapproved LLM endpoints and model usage across a network.", status: "queued" },
+      { id: "09", name: "Indirect Injection Defense", desc: "Sanitizes untrusted external web/email content read by agents.", status: "queued" },
+      { id: "10", name: "Tamper-Evident Audit Logger", desc: "Hash-chained log of every tool call, argument, and decision.", status: "queued" },
+      { id: "11", name: "CI/CD Security Gate", desc: "Scans PRs for unsafe tool schemas and overly broad agent scopes.", status: "queued" },
+      { id: "12", name: "Output Verifier", desc: "Validates agent-generated SQL and shell commands before execution.", status: "queued" },
+      { id: "13", name: "Runaway-Agent Circuit Breaker", desc: "Stops infinite loops and token-burn attacks automatically.", status: "queued" },
+      { id: "14", name: "Supply-Chain Scanner", desc: "Audits third-party MCP servers, agent skills, and plugins.", status: "queued" },
+      { id: "15", name: "Compliance Mapper", desc: "Maps agent controls against NIST AI RMF and EU AI Act rules.", status: "queued" }
+    ];
+    document.getElementById("projects").innerHTML = items.map(p => `
+      <div class="card">
+        <span class="badge ${p.status}">${p.status === "live" ? "LIVE" : "QUEUED"} · #${p.id}</span>
+        <h3>${p.name}</h3>
+        <p>${p.desc}</p>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
